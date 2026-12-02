@@ -132,11 +132,12 @@ nav.top a:hover,nav.top a.on{color:var(--hanji)}
 .dt td{padding:9px 0;border-top:1px solid var(--rule)}
 .dt h4{font-family:var(--disp);font-size:18px;margin:30px 0 6px;color:var(--ochre)}
 .dt p{margin:0}
-.exs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.exs button{padding:0;border:2px solid transparent;background:none;cursor:pointer;position:relative}
-.exs button.on{border-color:var(--vermil)}
-.exs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.exs span{position:absolute;left:4px;bottom:2px;font-size:12px;text-shadow:0 0 4px #000}
+.mood{display:flex;flex-wrap:wrap;gap:4px;margin:22px 0 0}
+.mood button{font:inherit;font-family:var(--disp);font-weight:500;font-size:16px;color:var(--sage);background:none;border:1px solid var(--rule);padding:6px 14px;cursor:pointer;border-radius:999px;transition:color .15s,background .15s,border-color .15s}
+.mood button:hover{color:var(--hanji);border-color:var(--hanji2)}
+.mood button[aria-pressed=true]{color:var(--deep);background:var(--hanji);border-color:var(--hanji)}
+.dt .scene img.p{transition:opacity .22s ease}
+.dt .scene img.p.fade{opacity:0}
 .dt .x{position:fixed;top:16px;right:20px;z-index:2;font-size:15px;font-family:var(--disp);font-weight:700;background:var(--hanji);color:var(--deep);border:0;padding:9px 16px;cursor:pointer;border-radius:2px}
 .nextprev{display:flex;gap:10px;margin-top:40px}
 .nextprev button{font:inherit;font-size:15px;background:none;border:1px solid var(--rule);color:var(--hanji);padding:8px 14px;cursor:pointer}
@@ -290,10 +291,10 @@ footer{border-top:1px solid var(--rule);margin-top:80px;padding:36px 0 70px;colo
  <div class="txt">
   <span class="fac-tag"><img id="dem" alt=""><span id="dfac"></span></span>
   <h3 id="dname"></h3><p class="role" id="drole"></p>
+  <div class="mood" id="dex" role="group" aria-label="표정"></div>
   <blockquote id="dq"></blockquote>
   <table><tbody id="dtab"></tbody></table>
   <h4>실제 행적</h4><p id="dhis"></p>
-  <h4>표정</h4><div class="exs" id="dex"></div>
   <div class="nextprev"><button id="dprev" type="button">이전 인물</button><button id="dnext" type="button">다음 인물</button></div>
  </div></div></div>
 
@@ -355,9 +356,12 @@ function openD(k,push=true){const c=C.find(x=>x.k===k);if(!c)return;curK=k;
  $('#dq').textContent=c.q?`“${c.q}”`:'';$('#dq').hidden=!c.q;
  $('#dtab').innerHTML=`<tr><th>소속</th><td>${c.f}</td></tr><tr><th>1592년</th><td>${c.age==='미상'?'나이 미상':c.age+'세'}</td></tr>`+(c.out?`<tr><th>겉</th><td>${c.out}</td></tr>`:'')+(c.inn?`<tr><th>속</th><td>${c.inn}</td></tr>`:'');
  $('#dhis').textContent=c.his;
- const ex=$('#dex');ex.innerHTML='';
- c.ex.forEach((e,i)=>{const b=document.createElement('button');b.type='button';if(!i)b.className='on';b.innerHTML=`<img src="${img(c,e)}" alt="${c.n} ${e}" loading="lazy"><span>${e}</span>`;
-  b.querySelector('img').onerror=()=>b.remove();b.onclick=()=>{ex.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};ex.appendChild(b)});
+ const ex=$('#dex');ex.innerHTML='';const port=$('#dport');
+ c.ex.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-pressed',i===0);
+  const pre=new Image();pre.onerror=()=>b.remove();pre.src=`p/${c.k}_${e}.webp`;
+  b.onclick=()=>{ex.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+   port.classList.add('fade');setTimeout(()=>{port.src=pre.src;port.onload=()=>port.classList.remove('fade')},180)};
+  ex.appendChild(b)});
  dt.classList.add('on');dt.scrollTop=0;document.body.style.overflow='hidden';$('#dx').focus();
  if(push)history.replaceState(null,'','#c/'+encodeURIComponent(k))}
 function closeD(){dt.classList.remove('on');document.body.style.overflow='';history.replaceState(null,'','#people');if(lastFocus)lastFocus.focus()}
