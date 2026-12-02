@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>임진년 — 인물 도감</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0d0b;--paper:#efe4cc;--paper2:#d9c9a6;--red:#9e1b1b;--muted:#a3957c;--line:#3a3128}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Nanum Myeongjo',serif;line-height:1.75}
+a{color:inherit}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;background:#000 url('b/부산진상륙.webp') center/cover}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,11,.15) 0%,rgba(15,13,11,.55) 55%,var(--ink) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px 72px;width:100%}
+.seal{display:inline-block;border:3px solid var(--red);color:var(--red);font-family:'Song Myung';font-size:22px;padding:4px 10px;transform:rotate(-4deg);background:rgba(239,228,204,.92)}
+h1{font-family:'Song Myung';font-weight:400;font-size:clamp(64px,12vw,140px);margin:12px 0 0;letter-spacing:.04em;line-height:1}
+h1 small{display:block;font-size:.28em;letter-spacing:.3em;color:var(--paper2);margin-top:14px}
+.lead{font-size:clamp(17px,2.2vw,21px);max-width:620px;color:#f3ead6;margin:22px 0 0}
+nav{position:sticky;top:0;z-index:20;background:rgba(15,13,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:26px;overflow-x:auto}
+nav a{text-decoration:none;padding:14px 0;color:var(--muted);white-space:nowrap;font-weight:700;font-size:15px}
+nav a:hover{color:var(--paper)}
+section{max-width:1080px;margin:0 auto;padding:84px 24px 20px}
+h2{font-family:'Song Myung';font-weight:400;font-size:40px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 34px}
+.story p{font-size:18px;max-width:720px}
+.story b{color:#e8b86b}
+.tl{border-left:2px solid var(--line);margin-left:8px}
+.ch{position:relative;padding:0 0 38px 30px}
+.ch:before{content:'';position:absolute;left:-8px;top:8px;width:14px;height:14px;background:var(--red);transform:rotate(45deg)}
+.ch h3{font-family:'Song Myung';font-weight:400;font-size:26px;margin:0}
+.ch .when{color:#e8b86b;font-size:14px;letter-spacing:.1em}
+.ch ul{margin:10px 0 0;padding:0;list-style:none}
+.ch li{padding:5px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:72px 1fr;gap:12px}
+.ch li span{color:var(--muted);font-size:14px}
+.starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.start{position:relative;min-height:300px;border:1px solid var(--line);display:flex;align-items:flex-end;background-size:cover;background-position:center;overflow:hidden}
+.start:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(15,13,11,.94) 78%)}
+.start div{position:relative;z-index:1;padding:20px}
+.start h3{font-family:'Song Myung';font-weight:400;font-size:26px;margin:0 0 6px}
+.start p{margin:0;font-size:15px;color:#e6dbc4}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{font:inherit;font-weight:700;font-size:15px;background:transparent;color:var(--paper);border:1px solid var(--line);padding:7px 16px;cursor:pointer}
+.filters button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.filters button i{display:inline-block;width:9px;height:9px;margin-right:7px;vertical-align:1px}
+.search{width:100%;max-width:360px;font:inherit;font-size:16px;padding:10px 14px;background:#1b1814;color:var(--paper);border:1px solid var(--line);margin-bottom:26px}
+.count{color:var(--muted);font-size:14px;margin:-16px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{cursor:pointer;background:#17140f;border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--paper2)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.card .t{padding:10px 12px 12px;border-top:3px solid var(--fc)}
+.card .t b{font-size:17px}.card .t span{display:block;color:var(--muted);font-size:13px}
+.card.main .t b:after{content:' ★';color:#e8b86b}
+.webtoon{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.webtoon img{width:100%;display:block;border:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.box{background:var(--ink);border:1px solid var(--line);max-width:960px;width:100%;max-height:92vh;overflow:auto}
+.box img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.box .info{padding:18px 24px 26px}
+.box h3{font-family:'Song Myung';font-weight:400;font-size:34px;margin:0}
+.box .meta{color:#e8b86b;font-size:15px}
+.box p{font-size:17px;margin:10px 0 0}
+.ex{display:flex;flex-wrap:wrap;gap:6px;padding:12px 24px 0}
+.ex button{font:inherit;font-size:14px;background:#1b1814;color:var(--paper);border:1px solid var(--line);padding:5px 12px;cursor:pointer}
+.ex button.on{background:var(--red);border-color:var(--red)}
+.close{position:fixed;top:14px;right:20px;font-size:36px;color:var(--paper);background:none;border:0;cursor:pointer;z-index:51}
+footer{max-width:1080px;margin:60px auto 0;padding:30px 24px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style></head><body>
+<header class="hero"><div class="in">
+<span class="seal">天下日錄</span>
+<h1>임진년<small>壬辰年 · 1592 – 1593</small></h1>
+<p class="lead">1592년 4월 13일, 부산 앞바다가 왜선으로 검게 덮였다. 조선·명·일본·여진이 동시에 움직이는 전쟁 한복판에서, 당신의 선택이 역사를 바꾼다.</p>
+</div></header>
+<nav><div class="in"><a href="#story">이야기</a><a href="#webtoon">프롤로그</a><a href="#timeline">연표</a><a href="#start">시작하기</a><a href="#people">인물 도감</a></div></nav>
+
+<section id="story" class="story">
+<h2>이야기</h2><p class="sub">世界觀</p>
+<p>백 년의 난세를 끝낸 일본의 태합 <b>도요토미 히데요시</b>가 명을 치겠다며 조선에 길을 내놓으라 한다. 이백 년 태평에 성벽은 낡았고, 군적에는 이름만 있는 병사가 절반이다.</p>
+<p>조선은 바다의 <b>이순신</b>과 들불처럼 일어난 의병에 기댄다. 명은 서쪽 영하의 반란을 누르며 요동의 <b>이여송</b>을 보낼 때를 잰다. 북쪽 숲에서는 건주여진의 <b>누르하치</b>가 부족을 하나씩 삼키며 중원의 흔들림을 지켜본다.</p>
+<p>이 세계에서 이름 있는 역사 인물은 모두 여성이며, 누구도 그것을 이상히 여기지 않는다. 연표와 고증은 실제를 따르되, 당신이 개입하는 순간부터 역사는 달라진다. 상태창의 <b>⏳개변</b>이 실제 역사에서 얼마나 벗어났는지를 기록한다.</p>
+</section>
+
+<section id="webtoon"><h2>프롤로그</h2><p class="sub">序章</p>
+<div class="webtoon"><img src="w/prologue1.webp" alt="프롤로그 1" loading="lazy"><img src="w/prologue2.webp" alt="프롤로그 2" loading="lazy"></div></section>
+
+<section id="timeline"><h2>연표</h2><p class="sub">PLAYER가 개입하지 않으면 각 세력은 실제 연표대로 움직인다</p>
+<div class="tl">
+<div class="ch"><span class="when">1장 · 1592년 4월 – 6월</span><h3>개전</h3><ul>
+<li><span>4.14</span>부산진 함락, 이튿날 동래성 함락</li><li><span>4.22</span>곽재우, 의령에서 의병을 일으킴</li><li><span>4.28</span>탄금대 전투, 신립 패배</li><li><span>4.30</span>임금이 도성을 떠남</li><li><span>5.7</span>옥포해전, 조선 수군의 첫 승리</li><li><span>5.29</span>사천해전, 거북선 첫 출전</li><li><span>6.15</span>평양 함락</li></ul></div>
+<div class="ch"><span class="when">2장 · 1592년 6월 – 12월</span><h3>반격과 개입</h3><ul>
+<li><span>7.8</span>한산도 대첩</li><li><span>7.17</span>명 조승훈, 평양에서 패퇴</li><li><span>7.23</span>가토 기요마사, 회령에서 두 왕자를 사로잡음</li><li><span>9월</span>누르하치가 조선 원병을 제의, 조정은 거절</li><li><span>10월</span>진주성 1차 전투 승리</li><li><span>12.25</span>이여송, 4만 3천을 이끌고 압록강을 건넘</li></ul></div>
+<div class="ch"><span class="when">3장 · 1593년</span><h3>천하의 판</h3><ul>
+<li><span>1.8</span>평양성 탈환</li><li><span>1.27</span>벽제관 전투</li><li><span>2.12</span>행주대첩</li><li><span>4.20</span>한양 수복</li><li><span>6월</span>진주성 2차 함락</li><li><span>9월</span>구레산 전투, 아홉 부족 연합이 건주를 침공</li></ul></div>
+</div></section>
+
+<section id="start"><h2>시작하기</h2><p class="sub">세 가지 시작 설정</p>
+<div class="starts">
+<div class="start" style="background-image:url('b/부산진_평소.webp')"><div><h3>조선에서 시작</h3><p>지역·신분·나이를 골라 그날의 조선에 선다. 부산진의 첫 포성을 듣든, 여수에서 출항을 기다리든.</p></div></div>
+<div class="start" style="background-image:url('b/나고야성_평소.webp')"><div><h3>일본 무사</h3><p>어느 부대로, 어떤 신분으로 바다를 건널지 정한다. 침략군의 안쪽에서 보는 전쟁.</p></div></div>
+<div class="start" style="background-image:url('b/명군진영_평소.webp')"><div><h3>자유 설정</h3><p>명·여진·몽골·류큐까지. 세력과 신분 전부를 직접 정한다.</p></div></div>
+</div></section>
+
+<section id="people"><h2>인물 도감</h2><p class="sub">人物 · 카드를 누르면 표정과 설명을 볼 수 있어요</p>
+<div class="filters" id="filters"></div>
+<input class="search" id="q" placeholder="이름·직위로 찾기">
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div></section>
+
+<footer>임진년 · 크랙 시뮬레이션 스토리. 등장인물은 실제 역사 인물을 바탕으로 한 창작이며, 이 세계에서는 모두 여성으로 그려집니다. 침략과 참상을 미화하지 않습니다.</footer>
+
+<div class="modal" id="modal"><button class="close" id="close" aria-label="닫기">×</button><div class="box">
+<img id="mimg" alt=""><div class="ex" id="mex"></div><div class="info"><h3 id="mname"></h3><div class="meta" id="mmeta"></div><p id="mdesc"></p></div></div></div>
+
+<script>
+const C=[{"f": "조선", "n": "이순신", "k": "이순신", "age": "48", "role": "전라좌수사", "d": "흑발에 은빛 한 가닥, 검붉은 두정갑. 엄격하고 말이 적지만 병과 고독을 숨긴다. 바다를 지켜 적의 보급로를 끊는다.", "ex": ["평소", "미소", "분노", "슬픔", "놀람", "당황", "전투", "부상"], "main": true}, {"f": "조선", "n": "선조", "k": "선조", "age": "41", "role": "조선 국왕", "d": "총명하지만 겁이 많고 시기심이 강하다. 무엇보다 왕실을 지키려 한다.", "ex": ["평소", "미소", "분노", "슬픔", "놀람", "당황", "전투", "부상"], "main": true}, {"f": "명", "n": "이여송", "k": "이여송", "age": "44", "role": "명 제독", "d": "붉은 망토와 철편. 오만하지만 싸움에는 진지하다. 조선계 혈통이라는 전승에 복잡한 마음을 품었다.", "ex": ["평소", "미소", "분노", "슬픔", "놀람", "당황", "전투", "부상"], "main": true}, {"f": "일본", "n": "고니시 유키나가", "k": "고니시유키나가", "age": "35", "role": "일본 1번대", "d": "남만 흉갑에 은 십자가. 영리한 강화파로, 이길 수 없는 전쟁이라 믿는다.", "ex": ["평소", "미소", "분노", "슬픔", "놀람", "당황", "전투", "부상"], "main": true}, {"f": "여진", "n": "누르하치", "k": "누르하치", "age": "34", "role": "건주여진", "d": "담비 모피와 각궁. 호방하고, 여진을 하나로 묶어 천하를 노린다.", "ex": ["평소", "미소", "분노", "슬픔", "놀람", "당황", "전투", "부상"], "main": true}, {"f": "조선", "n": "정발", "k": "정발", "age": "39", "role": "부산진 첨사", "d": "길을 빌려 달라는 서신을 거절하고 성을 지킨다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "송상현", "k": "송상현", "age": "41", "role": "동래부사", "d": "\"싸워 죽기는 쉬워도 길을 빌려주기는 어렵다\"", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "원균", "k": "원균", "age": "52", "role": "경상우수사", "d": "용맹하나 다혈질, 이순신과 공적을 다툰다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "권율", "k": "권율", "age": "55", "role": "광주목사→전라순찰사", "d": "침착한 노장, 행주산성의 주인공", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "김시민", "k": "김시민", "age": "38", "role": "진주목사", "d": "진주성을 목숨으로 지킨다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "곽재우", "k": "곽재우", "age": "40", "role": "의령 의병장", "d": "붉은 철릭의 홍의장군, 조정을 믿지 않는다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "유성룡", "k": "유성룡", "age": "50", "role": "재상·도체찰사", "d": "모든 실수를 기록하는 사람", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "휴정", "k": "휴정", "age": "72", "role": "서산대사, 승병 총괄", "d": "온화하나 단호하다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "유정", "k": "유정", "age": "48", "role": "사명당, 승병장", "d": "거침없는 승려 장수", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "도요토미 히데요시", "k": "도요토미히데요시", "age": "55", "role": "태합, 나고야성", "d": "명 정복을 꿈꾸는 황금의 야심가", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "가토 기요마사", "k": "가토기요마사", "age": "30", "role": "2번대", "d": "강경파 맹장, 고니시와 앙숙", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "구로다 나가마사", "k": "구로다나가마사", "age": "24", "role": "3번대", "d": "공을 서두르는 젊은 다이묘", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "우키타 히데이에", "k": "우키타히데이에", "age": "20", "role": "총대장", "d": "자리에 비해 어린 총대장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "시마즈 요시히로", "k": "시마즈요시히로", "age": "57", "role": "4번대", "d": "백전노장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "고바야카와 다카카게", "k": "고바야카와다카카게", "age": "59", "role": "6번대", "d": "노련한 지장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "소 요시토시", "k": "소요시토시", "age": "24", "role": "대마도주", "d": "두 나라 사이에 낀 도주, 국서 위조의 공범", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "와키자카 야스하루", "k": "와키자카야스하루", "age": "38", "role": "수군", "d": "한산도에서 대패한다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "구키 요시타카", "k": "구키요시타카", "age": "50", "role": "수군 대장", "d": "해적 출신, 아타케부네의 주인", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "도도 다카토라", "k": "도도다카토라", "age": "36", "role": "수군", "d": "큰 키, 성 쌓기의 명수", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "이시다 미쓰나리", "k": "이시다미쓰나리", "age": "32", "role": "조선 봉행", "d": "꼼꼼한 행정가, 무장들과 갈등", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "도쿠가와 이에야스", "k": "도쿠가와이에야스", "age": "49", "role": "간토 대영주", "d": "바다를 건너지 않고 때를 기다린다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "만력제", "k": "만력제", "age": "29", "role": "황제", "d": "조회에 나오지 않으나 출병을 결단한다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "송응창", "k": "송응창", "age": "56", "role": "경략", "d": "전쟁을 장부로 계산한다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "심유경", "k": "심유경", "age": "미상", "role": "유격", "d": "양쪽에 말을 바꾸는 협상가", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "조승훈", "k": "조승훈", "age": "미상", "role": "요동 부총병", "d": "성급한 기병장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "슈르가치", "k": "슈르가치", "age": "28", "role": "누르하치의 동생", "d": "언니의 그늘을 버거워한다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "부자이", "k": "부자이", "age": "미상", "role": "예헤 버일러", "d": "건주를 가장 적대한다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "나림불루", "k": "나림불루", "age": "미상", "role": "예헤 버일러", "d": "셈이 빠르다", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "만타이", "k": "만타이", "age": "미상", "role": "울라 버일러", "d": "말 없는 강자", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "멍거불루", "k": "멍거불루", "age": "미상", "role": "하다 버일러", "d": "몰락하는 부족의 주인", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "바인다리", "k": "바인다리", "age": "미상", "role": "호이파 버일러", "d": "의심 많은 산성의 주인", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이억기", "k": "이억기", "age": "31", "role": "전라우수사", "d": "이순신과 뜻이 맞음", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "정운", "k": "정운", "age": "49", "role": "녹도만호", "d": "맨 앞에 서는 돌격장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "어영담", "k": "어영담", "age": "60", "role": "광양현감", "d": "남해 물길의 달인", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "나대용", "k": "나대용", "age": "36", "role": "군관", "d": "거북선 건조", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "송희립", "k": "송희립", "age": "미상", "role": "이순신의 군관", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "권준", "k": "권준", "age": "45", "role": "순천부사", "d": "중위장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이운룡", "k": "이운룡", "age": "30", "role": "옥포만호", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "배설", "k": "배설", "age": "41", "role": "경상 수군 장수", "d": "몸을 사림", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "신립", "k": "신립", "age": "46", "role": "도순변사", "d": "기병을 믿는 명장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이일", "k": "이일", "age": "54", "role": "순변사", "d": "상주 패전", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "김응서", "k": "김응서", "age": "28", "role": "평양의 맹장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "황진", "k": "황진", "age": "42", "role": "이치의 장수", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "정기룡", "k": "정기룡", "age": "30", "role": "상주의 기병장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "고경명", "k": "고경명", "age": "59", "role": "호남 의병장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "조헌", "k": "조헌", "age": "48", "role": "옥천 의병장", "d": "강직", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "김천일", "k": "김천일", "age": "55", "role": "나주 의병장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "정문부", "k": "정문부", "age": "27", "role": "함경도 의병장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "김덕령", "k": "김덕령", "age": "25", "role": "장사로 이름난 의병장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이항복", "k": "이항복", "age": "36", "role": "도승지", "d": "해학", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이덕형", "k": "이덕형", "age": "31", "role": "청병 외교", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "윤두수", "k": "윤두수", "age": "59", "role": "재상", "d": "호종", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이산해", "k": "이산해", "age": "53", "role": "영의정", "d": "파천 책임", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "이원익", "k": "이원익", "age": "45", "role": "평안도 순찰사", "d": "청렴", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "정철", "k": "정철", "age": "56", "role": "가사 문인", "d": "체찰사", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "김성일", "k": "김성일", "age": "54", "role": "통신부사", "d": "침략 없다 보고한 죄책감", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "황윤길", "k": "황윤길", "age": "56", "role": "통신정사", "d": "침략을 경고", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "허준", "k": "허준", "age": "53", "role": "어의", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "임해군", "k": "임해군", "age": "20", "role": "선조의 맏이", "d": "난폭", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "조선", "n": "김충선", "k": "김충선", "age": "21", "role": "조선에 귀순한 항왜", "d": "조총 기술", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "다치바나 무네시게", "k": "다치바나무네시게", "age": "25", "role": "용장", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "모리 데루모토", "k": "모리데루모토", "age": "39", "role": "7번대", "d": "대영주", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "깃카와 히로이에", "k": "깃카와히로이에", "age": "31", "role": "모리 일문", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "나베시마 나오시게", "k": "나베시마나오시게", "age": "54", "role": "2번대", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "후쿠시마 마사노리", "k": "후쿠시마마사노리", "age": "31", "role": "5번대", "d": "거친 무장", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "하치스카 이에마사", "k": "하치스카이에마사", "age": "34", "role": "5번대", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "조소카베 모토치카", "k": "조소카베모토치카", "age": "53", "role": "시코쿠", "d": "수군", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "가토 요시아키", "k": "가토요시아키", "age": "29", "role": "수군", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "구루시마 미치유키", "k": "구루시마미치유키", "age": "31", "role": "해적 출신 수군", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "구로다 요시타카", "k": "구로다요시타카", "age": "46", "role": "군사", "d": "나가마사의 부모", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "오타니 요시쓰구", "k": "오타니요시쓰구", "age": "33", "role": "봉행", "d": "병을 숨김", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "마시타 나가모리", "k": "마시타나가모리", "age": "47", "role": "봉행", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "겐소", "k": "겐소", "age": "55", "role": "대마도 승려 외교관", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "야나가와 시게노부", "k": "야나가와시게노부", "age": "53", "role": "대마도 가신", "d": "국서 공작", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "나이토 조안", "k": "나이토조안", "age": "42", "role": "고니시의 사자", "d": "기리시탄", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "도요토미 히데쓰구", "k": "도요토미히데쓰구", "age": "24", "role": "관백", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "네네", "k": "네네", "age": "43", "role": "태합의 정실", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "요도도노", "k": "요도도노", "age": "23", "role": "태합의 측실", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "마에다 도시이에", "k": "마에다도시이에", "age": "54", "role": "다이로", "d": "신중", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "혼다 다다카쓰", "k": "혼다다다카쓰", "age": "44", "role": "도쿠가와 가신", "d": "본국 잔류", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "이이 나오마사", "k": "이이나오마사", "age": "31", "role": "도쿠가와 가신", "d": "본국 잔류", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "사카키바라 야스마사", "k": "사카키바라야스마사", "age": "44", "role": "도쿠가와 가신", "d": "본국 잔류", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "사카이 다다쓰구", "k": "사카이다다쓰구", "age": "65", "role": "도쿠가와 가신", "d": "본국 잔류", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "다테 마사무네", "k": "다테마사무네", "age": "25", "role": "외눈의 야심가", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "모가미 요시아키", "k": "모가미요시아키", "age": "46", "role": "데와의 영주", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "우에스기 가게카쓰", "k": "우에스기가게카쓰", "age": "36", "role": "과묵한 영주", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "나오에 가네쓰구", "k": "나오에가네쓰구", "age": "32", "role": "우에스기의 가신", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "사나다 마사유키", "k": "사나다마사유키", "age": "45", "role": "책사", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "사나다 노부유키", "k": "사나다노부유키", "age": "26", "role": "사나다 가의 맏이", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "사나다 노부시게", "k": "사나다노부시게", "age": "25", "role": "사나다 가의 둘째", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "고마히메", "k": "고마히메", "age": "19", "role": "노부유키의 아내", "d": "혼다의 딸", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "다치바나 긴치요", "k": "다치바나긴치요", "age": "23", "role": "무네시게의 아내", "d": "여성 성주", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "호소카와 가라샤", "k": "호소카와가라샤", "age": "29", "role": "기리시탄", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "오다 노부카쓰", "k": "오다노부카쓰", "age": "34", "role": "노부나가의 자식", "d": "몰락", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "일본", "n": "마쓰마에 요시히로", "k": "마쓰마에요시히로", "age": "44", "role": "에조치의 영주", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "이여백", "k": "이여백", "age": "39", "role": "이여송의 동생", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "낙상지", "k": "낙상지", "age": "미상", "role": "남병 장수", "d": "괴력", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "오유충", "k": "오유충", "age": "미상", "role": "남병 유격", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "사대수", "k": "사대수", "age": "미상", "role": "부총병", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "양원", "k": "양원", "age": "미상", "role": "부총병", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "장세작", "k": "장세작", "age": "미상", "role": "부총병", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "유정", "k": "유정명", "age": "34", "role": "사천의 대도 장수", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "석성", "k": "석성", "age": "54", "role": "병부상서", "d": "출병 주도", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "고양겸", "k": "고양겸", "age": "미상", "role": "강경파 문관", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "이성량", "k": "이성량", "age": "66", "role": "요동의 노장", "d": "이여송의 부모", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "진린", "k": "진린", "age": "49", "role": "수군 장수", "d": "오만", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "보바이", "k": "보바이", "age": "미상", "role": "영하에서 반란", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "명", "n": "양응룡", "k": "양응룡", "age": "41", "role": "파주 토사", "d": "반심", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "에이두", "k": "에이두", "age": "30", "role": "누르하치의 심복", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "피옹돈", "k": "피옹돈", "age": "28", "role": "누르하치의 심복", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "호호리", "k": "호호리", "age": "31", "role": "누르하치의 심복", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "안피양구", "k": "안피양구", "age": "33", "role": "누르하치의 심복", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "여진", "n": "긴타이시", "k": "긴타이시", "age": "미상", "role": "예헤 일족", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "몽골", "n": "삼낭자", "k": "삼낭자", "age": "42", "role": "투메드의 섭정", "d": "명과 화친", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "몽골", "n": "부얀 세첸 칸", "k": "부얀세첸칸", "age": "37", "role": "차하르 대칸 후계", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "몽골", "n": "밍안", "k": "밍안", "age": "미상", "role": "코르친 버일러", "d": "", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "류큐", "n": "쇼네이", "k": "쇼네이", "age": "28", "role": "국왕", "d": "일본과 명 사이", "ex": ["평소", "미소", "분노", "전투"], "main": false}, {"f": "류큐", "n": "자나 우에카타", "k": "자나우에카타", "age": "43", "role": "삼사관", "d": "사쓰마에 굽히지 않음", "ex": ["평소", "미소", "분노", "전투"], "main": false}];const FC={"조선": "#c0392b", "일본": "#2c3e72", "명": "#d4a017", "여진": "#3d8b5f", "몽골": "#5aa47a", "류큐": "#d16b8f"};
+const FAC=['전체','조선','일본','명','여진','몽골','류큐'];let cur='전체';
+const fl=document.getElementById('filters'),grid=document.getElementById('grid'),q=document.getElementById('q');
+FAC.forEach(f=>{const b=document.createElement('button');b.innerHTML=(FC[f]?`<i style="background:${FC[f]}"></i>`:'')+f;b.onclick=()=>{cur=f;render()};b.dataset.f=f;fl.appendChild(b)});
+function src(c,e){return `c/${c.k}_${e}.webp`}
+function render(){
+ [...fl.children].forEach(b=>b.classList.toggle('on',b.dataset.f===cur));
+ const s=q.value.trim();
+ const L=C.filter(c=>(cur==='전체'||c.f===cur)&&(!s||(c.n+c.role+c.d).includes(s)));
+ document.getElementById('count').textContent=L.length+'명';
+ grid.innerHTML='';
+ L.forEach(c=>{const d=document.createElement('div');d.className='card'+(c.main?' main':'');d.style.setProperty('--fc',FC[c.f]);
+  d.innerHTML=`<img loading="lazy" src="${src(c,'평소')}" alt="${c.n}"><div class="t"><b>${c.n}</b><span>${c.f} · ${c.role}${c.age!=='미상'?' · '+c.age+'세':''}</span></div>`;
+  d.onclick=()=>openM(c);grid.appendChild(d)});
+}
+q.oninput=render;
+const modal=document.getElementById('modal');
+function openM(c){
+ const img=document.getElementById('mimg');img.src=src(c,'평소');img.alt=c.n;
+ document.getElementById('mname').textContent=c.n;
+ document.getElementById('mmeta').textContent=`${c.f} · ${c.role}${c.age!=='미상'?' · 1592년 '+c.age+'세':''}`;
+ document.getElementById('mdesc').textContent=c.d||'';
+ const ex=document.getElementById('mex');ex.innerHTML='';
+ c.ex.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e;if(!i)b.className='on';
+  const probe=new Image();probe.onerror=()=>b.remove();probe.src=src(c,e);
+  b.onclick=()=>{img.src=src(c,e);[...ex.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};ex.appendChild(b)});
+ modal.classList.add('on');document.body.style.overflow='hidden';
+}
+function closeM(){modal.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('close').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+render();
+</script></body></html>
